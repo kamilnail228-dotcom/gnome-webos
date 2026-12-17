@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GNOME WebOS 2.0</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/desktop.css">
+<link rel="stylesheet" href="css/windows.css">
+<link rel="stylesheet" href="css/popovers.css">
+<link rel="stylesheet" href="css/apps.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div id="desktop">
+  <div id="windows"></div>
+  <nav id="dock"></nav>
+  <header id="topbar">
+    <div class="tb-item" id="activities">Обзор</div>
+    <div class="tb-item" id="tb-clock">--:--</div>
+    <div class="tb-item" id="tb-qs" title="Быстрые настройки">🔊 📶 🔋</div>
+  </header>
+  <div id="overview">
+    <input id="ov-search" placeholder="Введите название приложения…" autocomplete="off">
+    <div id="ov-grid"></div>
+  </div>
+  <div id="qs-panel" class="popover hidden"></div>
+  <div id="cal-panel" class="popover hidden"></div>
+  <div id="toasts" class="toast-container"></div>
+</div>
+
+<!-- ============ БАЗА ============ -->
+<script src="js/utils.js" defer></script>          <!-- $, $$, esc, toast -->
+<script src="js/state.js" defer></script>          <!-- state + localStorage -->
+<script src="js/theme.js" defer></script>          <!-- темы/акценты/обои -->
+
+<!-- ============ ПРИЛОЖЕНИЯ ============ -->
+<!-- Каждый файл объявляет initXXX(body, winEl) -->
+<script src="js/terminal.js" defer></script>       <!-- initTerminal -->
+<script src="js/files.js" defer></script>          <!-- initFiles -->
+<script src="js/editor.js" defer></script>         <!-- initEditor -->
+<script src="js/calc.js" defer></script>           <!-- initCalc -->
+<script src="js/settings.js" defer></script>       <!-- initSettings -->
+<script src="js/about.js" defer></script>          <!-- initAbout -->
+<script src="js/store.js" defer></script>          <!-- initStore -->
+<script src="js/notes.js" defer></script>          <!-- initNotes -->
+<script src="js/todo.js" defer></script>           <!-- initTodo -->
+<script src="js/paint.js" defer></script>          <!-- initPaint -->
+<script src="js/photos.js" defer></script>         <!-- initPhotos -->
+<script src="js/music.js" defer></script>          <!-- initMusic -->
+<script src="js/games.js" defer></script>          <!-- init2048, initSnake, initMines -->
+<script src="js/timer.js" defer></script>          <!-- initTimer -->
+<script src="js/code.js" defer></script>           <!-- initCode -->
+<script src="js/chat.js" defer></script>           <!-- initChat -->
+<script src="js/sysmon.js" defer></script>         <!-- initSysmon -->
+
+<!-- ============ КАТАЛОГ ============ -->
+<!-- Ссылается на initXXX — должен идти после приложений -->
+<script src="js/catalog.js" defer></script>
+
+<!-- ============ ОКОННАЯ СИСТЕМА И UI ============ -->
+<script src="js/windows.js" defer></script>        <!-- createWindow, openApp -->
+<script src="js/dock.js" defer></script>           <!-- rebuildDock -->
+<script src="js/overview.js" defer></script>       <!-- openOverview -->
+<script src="js/clock.js" defer></script>          <!-- tickClock, renderCalendar -->
+<script src="js/quick-settings.js" defer></script> <!-- buildQuickSettings -->
+
+<!-- ============ СТАРТ ============ -->
+<script src="js/main.js" defer></script>
+</body>
+</html>

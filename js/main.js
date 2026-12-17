@@ -1,0 +1,10 @@
+applyState();
+rebuildDock();
+buildQuickSettings();
+setTimeout(()=>{if(!state.installed.includes('store'))installApp('store');},100);
+setTimeout(()=>{
+  if(!localStorage.getItem('gnome-webos-v2-seen')){
+    openApp('store');
+    localStorage.setItem('gnome-webos-v2-seen','1');
+  }
+},400);

@@ -1,0 +1,30 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:"Cantarell","Ubuntu","Segoe UI",system-ui,sans-serif;user-select:none;-webkit-font-smoothing:antialiased}
+input,textarea{user-select:text;font-family:inherit}
+
+:root{
+  --accent:#3584e4;
+  --fg:#2e3436;
+  --fg-dim:#5e5c64;
+  --win-bg:#fff;
+  --hb-bg:#ebebeb;
+  --border:rgba(0,0,0,.12);
+  --popover-bg:#fafafa;
+  --hover:rgba(0,0,0,.06);
+}
+html[data-theme="dark"]{
+  --fg:#fff;
+  --fg-dim:#b5b3ad;
+  --win-bg:#242424;
+  --hb-bg:#303030;
+  --border:rgba(255,255,255,.12);
+  --popover-bg:#383838;
+  --hover:rgba(255,255,255,.08);
+}
+
+.hidden{display:none!important}
+
+/* Toasts */
+.toast-container{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:8px;z-index:99999;pointer-events:none}
+.toast{background:rgba(20,20,20,.92);color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.5);pointer-events:auto;display:flex;align-items:center;gap:8px;max-width:340px;animation:toastIn .2s}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
